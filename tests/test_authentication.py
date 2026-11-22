@@ -6,8 +6,10 @@ from http import HTTPStatus
 from tools.assertions.base import assert_status_code
 from tools.assertions.authentication import assert_login_response
 from tools.assertions.schema import validate_json_schema
+import pytest
 
-
+@pytest.mark.authentication
+@pytest.mark.regression
 def test_login():
     public_user_client = get_public_user_client()
     create_user_request = CreateUserRequestSchema()
