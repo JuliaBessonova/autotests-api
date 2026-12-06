@@ -1,5 +1,4 @@
 import pytest
-from clients.authentication.authentication_client import get_authentication_client, AuthenticationClient
 from clients.users.public_users_client import get_public_user_client, PublicUsersClient
 from clients.users.private_users_client import get_private_users_client, PrivateUsersClient
 from clients.users.users_schema import CreateUserRequestSchema, CreateUserResponseSchema
@@ -22,9 +21,6 @@ class UserFixture(BaseModel):
     def authentication_user(self) -> AuthenticationUserSchema:
         return AuthenticationUserSchema(email=self.email, password=self.password)
 
-@pytest.fixture
-def authentication_client() -> AuthenticationClient:
-    return get_authentication_client()
 
 @pytest.fixture
 def public_users_client() -> PublicUsersClient:
