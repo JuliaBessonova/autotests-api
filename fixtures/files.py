@@ -13,7 +13,7 @@ def files_client(function_user: UserFixture) -> FilesClient:
     return get_files_client(function_user.authentication_user)
 
 @pytest.fixture
-def function_files(files_client: FilesClient) -> FileFixture:
+def function_file(files_client: FilesClient) -> FileFixture:
     request = CreateFileRequestSchema(upload_file="./testdata/files/Cindy.jpeg")
     response = files_client.create_file(request)
     return FileFixture(request=request, response=response)
